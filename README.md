@@ -18,6 +18,10 @@ and spruced up: one script, no hardcoded camera IPs, no secrets in the repo.
                                                               +-- dashboard.py web UI (:8001)
 ```
 
+![Timeline showing multiple frame detections producing one start and one end, followed by cooldown](docs/figures/detection-event.svg)
+
+The unit of notification is an event, not a frame. A burst of matching detections produces a single start; quiet ends the event, and a cooldown separates it from the next. A lost stream ends an active event with a different reason.
+
 ## How events work
 
 The watcher treats an intrusion as a **span**: while detections match the
