@@ -268,3 +268,17 @@ Telegram uses only the Python standard library.
   an export whose I/O tensors match what intrusion.py feeds the model.
 - See `docs/build-log.md` for the consolidation history, model probes, and
   the spruce pass.
+
+## Project pictures
+
+![Project view](docs/showcase/project-view.png)
+
+Actual dashboard rendered offline with a synthetic start/end event pair; no camera footage or real detections.
+
+![End reason captions](docs/showcase/end-reason-captions.png)
+
+Only the normal quiet ending produces an “All clear” caption. Losing observation is explicitly reported as uncertainty. Provenance: Executed original fire_end with in-memory sinks for logs, MQTT and text and an empty detection list. Message text is exactly the generated caption except decorative leading icon. No external communication.
+
+![Restart boundary](docs/showcase/restart-boundary.png)
+
+This is the log-only status. A fresh heartbeat can separately override it with live process or stream state. Provenance: Executed derive_status against controlled time, no event files, no live state. ACTIVE at 10 s, STALE at 121 s using 120 s timeout, ARMED after BOOT.
